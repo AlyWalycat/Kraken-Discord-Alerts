@@ -20,7 +20,7 @@ def save_state(state):
 def send_discord_message(title, description, color):
     payload = {
         "username": "Buoy",
-         "avatar_url": "https://cdn.discordapp.com/attachments/1419156068562632828/1579720170341924884/d605bc30-4e17-4bc3-b34b-48991d5542ff-jumbo1x1_buoyagain.png?ex=6b18dc8e&is=6b178b0e&hm=6ef6597c4ec2ebaedc49c2e21eeaed19c4c01801b9c8c4eda982a03a123fa016&",
+         "avatar_url": "d605bc30-4e17-4bc3-b34b-48991d5542ff-jumbo1x1_buoyagain.png",
         "embeds": [{
             "title": title,
             "description": description,

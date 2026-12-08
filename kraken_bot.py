@@ -21,7 +21,7 @@ def save_state(state):
 def send_discord_message(title, description, color, ping=False):
     payload = {
         "username": "Buoy",
-        "avatar_url": "https://" + "raw.githubusercontent." + "com/AlyWalycat/Kraken-Discord-Alerts/main/d605bc30-4e17-4bc3-b34b-48991d5542ff-jumbo1x1_buoyagain.png",
+        "avatar_url": "https://" + "raw.githubusercontent." + "com/AlyWalycat/Kraken-Discord-Alerts/main/buoy.png",
         "embeds": [{
             "title": title,
             "description": description,

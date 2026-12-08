@@ -5,7 +5,8 @@ from datetime import datetime, timedelta, timezone
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "notified_games.json"
-SCHEDULE_URL = "https://nhle.com"
+SCHEDULE_URL = "https://" + "api-web." + "nhle" + ".com/v1/club-schedule-season/SEA/now"
+
 
 def load_state():
     if os.path.exists(STATE_FILE):

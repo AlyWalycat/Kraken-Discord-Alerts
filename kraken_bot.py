@@ -85,7 +85,7 @@ def main():
                 state["final"].append(game_id)
 
     save_state(state)
-send_discord_message("Test Alert", "Your Kraken bot is officially connected to Discord!", 0x99D9D9)
+
 
 if __name__ == "__main__":
     main()

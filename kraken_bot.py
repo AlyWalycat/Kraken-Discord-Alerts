@@ -2,6 +2,7 @@ import os
 import json
 import requests
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "notified_games.json"
@@ -38,8 +39,10 @@ def main():
     response = requests.get(SCHEDULE_URL)
     games = response.json().get("games", [])
 
-    now_utc = datetime.now(timezone.utc)
-    tomorrow_date = (now_utc + timedelta(days=1)).strftime("%Y-%m-%d")
+    # Use Pacific Time so evening hours don't roll over to the next day early
+    now_pt = datetime.now(ZoneInfo("America/Los_Angeles"))
+    tomorrow_date = (now_pt + timedelta(days=1)).strftime("%Y-%m-%d")
+    yesterday_date = (now_pt - timedelta(days=1)).strftime("%Y-%m-%d")
 
     for game in games:
         game_id = str(game["id"])
@@ -75,7 +78,7 @@ def main():
 
         # 3. Final Score / Win or Loss Alert (No Ping)
         if game_state in ["FINAL", "OFF"] and game_id not in state["final"]:
-            if game_date >= (now_utc - timedelta(days=1)).strftime("%Y-%m-%d"):
+            if game_date >= yesterday_date:
                 sea_score = game["homeTeam"]["score"] if home == "SEA" else game["awayTeam"]["score"]
                 opp_score = game["awayTeam"]["score"] if home == "SEA" else game["homeTeam"]["score"]
                 
@@ -92,8 +95,6 @@ def main():
                 state["final"].append(game_id)
 
     save_state(state)
-
-
 
 if __name__ == "__main__":
     main()

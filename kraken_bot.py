@@ -7,7 +7,6 @@ WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "notified_games.json"
 SCHEDULE_URL = "https://" + "api-web." + "nhle" + ".com/v1/club-schedule-season/SEA/now"
 
-
 def load_state():
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r") as f:
@@ -20,6 +19,7 @@ def save_state(state):
 
 def send_discord_message(title, description, color):
     payload = {
+        "username": "Buoy",
         "embeds": [{
             "title": title,
             "description": description,
@@ -44,7 +44,7 @@ def main():
         home = game["homeTeam"]["abbrev"]
         away = game["awayTeam"]["abbrev"]
         opponent = away if home == "SEA" else home
-        location = "at home" if home == "SEA" else f"away at {home}"
+        location = "on home ice" if home == "SEA" else f"away at {home}"
 
         # 1. Game Tomorrow Alert
         if game_date == tomorrow_date and game_state == "FUT" and game_id not in state["tomorrow"]:
@@ -52,7 +52,7 @@ def main():
             unix_ts = int(start_utc.replace(tzinfo=timezone.utc).timestamp())
             send_discord_message(
                 "Kraken Game Tomorrow",
-                f"Seattle plays **{opponent}** ({location}) tomorrow at <t:{unix_ts}:t>!",
+                f"Hey! We're playing tomorrow at <t:{unix_ts}:t> vs. **{opponent}** {location}!",
                 0x001628
             )
             state["tomorrow"].append(game_id)
@@ -61,7 +61,7 @@ def main():
         if game_state in ["LIVE", "CRIT"] and game_id not in state["live"]:
             send_discord_message(
                 "Game On",
-                f"Puck drop! The Seattle Kraken vs. **{opponent}** game is live right now.",
+                f"Puck drop! The Seattle Kraken vs. **{opponent}** game ({location}) is live right now.",
                 0x99D9D9
             )
             state["live"].append(game_id)
@@ -85,7 +85,6 @@ def main():
                 state["final"].append(game_id)
 
     save_state(state)
-
 
 if __name__ == "__main__":
     main()

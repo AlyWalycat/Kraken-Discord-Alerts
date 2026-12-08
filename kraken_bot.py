@@ -87,6 +87,7 @@ def main():
                 state["final"].append(game_id)
 
     save_state(state)
+send_discord_message("Kraken Game Tomorrow", "Hey! We're playing tomorrow at <t:1796871600:t> vs. **VAN** on home ice!", 0x001628)
 
 if __name__ == "__main__":
     main()
